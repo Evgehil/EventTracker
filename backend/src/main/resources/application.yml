@@ -1,0 +1,17 @@
+spring:
+  application:
+    name: eventtracker
+  datasource:
+    url: ${EVENTTRACKER_DB_URL:jdbc:postgresql://localhost:5433/eventtracker}
+    username: ${EVENTTRACKER_DB_USER:eventtracker}
+    password: ${EVENTTRACKER_DB_PASSWORD}
+
+server:
+  address: ${EVENTTRACKER_HOST:127.0.0.1}
+  port: ${EVENTTRACKER_PORT:8081}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health
