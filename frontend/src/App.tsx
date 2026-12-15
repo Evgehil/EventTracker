@@ -12,6 +12,7 @@ const AuthPage = lazy(() => import('./pages/AuthPage'));
 const EventFormPage = lazy(() => import('./pages/EventFormPage'));
 const OrganizerEventPage = lazy(() => import('./pages/OrganizerEventPage'));
 const TicketsPage = lazy(() => import('./pages/TicketsPage'));
+const ReportsPage = lazy(() => import('./pages/ReportsPage'));
 
 export function App() {
   const { data, error, loading, reload } = useData(authApi.session);
@@ -51,6 +52,7 @@ export function App() {
               <Route path="/tickets" element={user?.role === 'VISITOR' ? <TicketsPage /> : <Navigate to={user ? start : '/login'} replace />} />
               <Route path="/tickets/:ticketId" element={user?.role === 'VISITOR' ? <TicketsPage /> : <Navigate to={user ? start : '/login'} replace />} />
               <Route path="/organizer" element={organizer ? <OrganizerPage /> : <Navigate to={user ? start : '/login'} replace />} />
+              <Route path="/organizer/reports" element={organizer ? <ReportsPage /> : <Navigate to={user ? start : '/login'} replace />} />
               <Route path="/organizer/new" element={organizer ? <EventFormPage /> : <Navigate to={user ? start : '/login'} replace />} />
               <Route path="/organizer/:eventId" element={organizer ? <OrganizerEventPage /> : <Navigate to={user ? start : '/login'} replace />} />
               <Route path="/organizer/:eventId/edit" element={organizer ? <EventFormPage /> : <Navigate to={user ? start : '/login'} replace />} />

@@ -1,5 +1,7 @@
 import axios from 'axios';
-import type { Attendee, CheckInResult, EventInput, EventRecord, Role, Ticket, User } from '../models/eventTracker';
+import type {
+  AttendanceReport, Attendee, CheckInResult, EventInput, EventRecord, ReportQuery, Role, Ticket, User,
+} from '../models/eventTracker';
 
 const client = axios.create({ baseURL: '/api', timeout: 10000 });
 
@@ -72,6 +74,17 @@ export const eventApi = {
   },
   checkIn(id: number, code: string) {
     return change<CheckInResult>('POST', `/organizer/events/${id}/check-in`, { code });
+  },
+};
+
+const reportPath = '/organizer/reports/attendance';
+
+export const reportApi = {
+  async preview(query: ReportQuery, signal: AbortSignal) {
+    return (await client.get<AttendanceReport>(reportPath, { signal, params: query })).data;
+  },
+  csvUrl(query: ReportQuery) {
+    return client.getUri({ url: `${reportPath}/csv`, params: query });
   },
 };
 

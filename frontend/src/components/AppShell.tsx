@@ -20,7 +20,10 @@ export function AppShell({ user, signingOut, onSignOut, children }: AppShellProp
         </Link>
         <nav className="primary-nav" aria-label="Разделы приложения">
           {user?.role === 'ORGANIZER' ? (
-            <NavLink to="/organizer">Мои мероприятия</NavLink>
+            <>
+              <NavLink to="/organizer" end>Мои мероприятия</NavLink>
+              <NavLink to="/organizer/reports">Отчёты</NavLink>
+            </>
           ) : (
             <>
               <NavLink to="/events">Мероприятия</NavLink>

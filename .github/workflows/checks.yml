@@ -76,6 +76,20 @@ jobs:
     defaults:
       run:
         working-directory: frontend
+    services:
+      postgres:
+        image: postgres:18
+        env:
+          POSTGRES_DB: eventtracker
+          POSTGRES_USER: eventtracker
+          POSTGRES_PASSWORD: eventtracker_ci
+        ports:
+          - 5432/tcp
+        options: >-
+          --health-cmd "pg_isready -U eventtracker -d eventtracker"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 12
     outputs:
       build: ${{ steps.build.outcome }}
       reports: ${{ steps.reports.outputs.artifact-id }}
@@ -99,6 +113,23 @@ jobs:
       - name: Build frontend
         id: build
         run: npm run build
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: "17"
+          cache: maven
+          cache-dependency-path: backend/pom.xml
+      - name: Package server for browser tests
+        working-directory: backend
+        run: mvn --batch-mode --no-transfer-progress -DskipTests package
+      - name: Install Chromium
+        run: npx playwright install --with-deps chromium
+      - name: Run browser tests
+        env:
+          EVENTTRACKER_DB_URL: jdbc:postgresql://localhost:${{ job.services.postgres.ports['5432'] }}/eventtracker
+          EVENTTRACKER_DB_USER: eventtracker
+          EVENTTRACKER_DB_PASSWORD: eventtracker_ci
+        run: npm run test:browser
       - name: Upload frontend reports
         id: reports
         if: always()
@@ -109,6 +140,9 @@ jobs:
           path: |
             frontend/reports/eslint.json
             frontend/reports/junit.xml
+            frontend/reports/browser-junit.xml
+            frontend/reports/browser-html/
+            frontend/reports/browser-results/
       - name: Record end time
         id: finish
         if: always()

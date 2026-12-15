@@ -10,7 +10,8 @@
     "dev": "vite --strictPort",
     "build": "tsc --noEmit && vite build",
     "lint": "eslint . --max-warnings 0",
-    "test": "vitest run --reporter=default --reporter=junit --outputFile.junit=reports/junit.xml"
+    "test": "vitest run src --reporter=default --reporter=junit --outputFile.junit=reports/junit.xml",
+    "test:browser": "playwright test"
   },
   "dependencies": {
     "antd": "5.29.3",
@@ -23,6 +24,8 @@
   },
   "devDependencies": {
     "@eslint/js": "10.0.1",
+    "@playwright/test": "1.66.0",
+    "@types/node": "22.20.8",
     "@types/react": "18.3.33",
     "@types/react-dom": "18.3.7",
     "@vitejs/plugin-react": "6.3.1",

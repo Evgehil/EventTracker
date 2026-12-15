@@ -25,8 +25,9 @@ function EventForm({ event }: { event?: EventRecord }) {
     }
     setSaving(true);
     try {
+      const startsAtIso = event && values.startsAt === localDateTime(event.startsAt) ? event.startsAt : startsAt.toISOString();
       const input = {
-        title: values.title.trim(), startsAt: startsAt.toISOString(),
+        title: values.title.trim(), startsAt: startsAtIso,
         venue: values.venue.trim(), description: values.description.trim(),
       };
       const updated = event ? await eventApi.update(event.id, input) : await eventApi.create(input);

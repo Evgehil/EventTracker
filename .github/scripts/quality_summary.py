@@ -21,9 +21,12 @@ def lint_result(backend_reports, frontend_reports):
 
 def test_result(backend_reports, frontend_reports):
     backend_xml = list(backend_reports.glob("surefire-reports/TEST-*.xml"))
-    frontend_xml = list(frontend_reports.glob("junit.xml"))
+    frontend_xml = frontend_reports / "junit.xml"
+    browser_xml = frontend_reports / "browser-junit.xml"
     executed = passed = 0
-    for path in backend_xml + frontend_xml:
+    for path in [*backend_xml, frontend_xml, browser_xml]:
+        if not path.is_file():
+            continue
         for suite in ElementTree.parse(path).iter("testsuite"):
             if suite.find("testsuite") is None:
                 total = int(suite.get("tests", 0)) - int(suite.get("skipped", 0))
@@ -33,7 +36,7 @@ def test_result(backend_reports, frontend_reports):
         return "Нет результатов тестов"
     percentage = f"{100 * passed / executed:.1f}".removesuffix(".0").replace(".", ",")
     result = f"{passed} из {executed} ({percentage} %)"
-    if not backend_xml or not frontend_xml:
+    if not backend_xml or not frontend_xml.is_file() or not browser_xml.is_file():
         result += ", доступна часть отчётов"
     return result
 
@@ -75,7 +78,7 @@ def main():
     commit_result = f"{commit_cases} из 2 по ожиданиям" if commit_cases else "Нет результатов"
     rows = (
         ("Нарушения правил статического анализа", "Качество кода", "Checkstyle и ESLint", lint_result(backend, frontend)),
-        ("Доля успешных тестов", "Тесты", "XML-отчёты JUnit и Vitest", test_result(backend, frontend)),
+        ("Доля успешных тестов", "Тесты", "XML-отчёты JUnit, Vitest и Playwright", test_result(backend, frontend)),
         ("Успешные сборки", "Сборка", "Maven verify и npm run build", build_result()),
         ("Проверка формата коммита", "Процесс разработки", "Два контрольных сообщения для Git-хука", commit_result),
         ("Длительность проверок", "CI/CD", "От первого шага до выгрузки отчётов обоих заданий", checks_duration()),

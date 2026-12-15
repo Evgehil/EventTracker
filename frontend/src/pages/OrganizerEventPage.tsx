@@ -1,6 +1,7 @@
 import { Alert, Button, Empty, Form, Input, Modal, Spin, Tag } from 'antd';
 import { useCallback, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
+import { AttendanceDashboard } from '../components/AttendanceDashboard';
 import { eventTime } from '../components/EventCard';
 import { ScannerWidget } from '../components/ScannerWidget';
 import { useData } from '../hooks/useData';
@@ -9,7 +10,7 @@ import { errorMessage, eventApi } from '../services/api';
 
 function Attendees({ event }: { event: EventRecord }) {
   const load = useCallback((signal: AbortSignal) => eventApi.attendees(event.id, signal), [event.id]);
-  const { data, error, loading, reload } = useData(load);
+  const { data, error, loading, reload } = useData(load, 5000);
   const [form] = Form.useForm<{ code: string }>();
   const [checking, setChecking] = useState(false);
   const [checkError, setCheckError] = useState('');
@@ -32,6 +33,7 @@ function Attendees({ event }: { event: EventRecord }) {
 
   return (
     <>
+      {data && <AttendanceDashboard attendees={data} />}
       {event.published && (
         <section className="surface section-panel">
           <h2>Отметка на входе</h2>
@@ -60,7 +62,10 @@ function Attendees({ event }: { event: EventRecord }) {
       <section className="surface section-panel">
         <div className="section-title">
           <h2>Посетители{data ? ` (${data.length})` : ''}</h2>
-          <Button onClick={reload}>Обновить</Button>
+          <div className="button-row">
+            <Link className="ant-btn ant-btn-default" to={`/organizer/reports?eventId=${event.id}`}>Отчёт</Link>
+            <Button onClick={reload}>Обновить</Button>
+          </div>
         </div>
         {loading && <div className="loading-panel"><Spin /></div>}
         {error != null && <Alert type="error" showIcon message="Не удалось загрузить список посетителей" />}

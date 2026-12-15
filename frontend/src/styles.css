@@ -388,6 +388,29 @@ a.ant-btn-primary:hover {
   margin-top: 11px;
 }
 
+.attendance-summary,
+.report-filters {
+  display: grid;
+  gap: 16px;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 190px), 1fr));
+}
+
+.attendance-summary {
+  margin: 0;
+}
+
+.attendance-summary > div {
+  padding: 14px 16px;
+  border-radius: 8px;
+  background: #f2f6fc;
+}
+
+.attendance-summary dd {
+  margin: 4px 0 0;
+  font-size: 1.65rem;
+  font-weight: 650;
+}
+
 .attendance-table-wrap {
   overflow-x: auto;
 }

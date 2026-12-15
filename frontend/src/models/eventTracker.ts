@@ -36,6 +36,23 @@ export interface Attendee {
   checkedInAt: string | null;
 }
 
+export interface ReportQuery {
+  eventId?: number;
+  from?: string;
+  until?: string;
+}
+
+export interface AttendanceReport {
+  eventCount: number;
+  rows: {
+    eventTitle: string;
+    startsAt: string;
+    visitorName: string;
+    registeredAt: string;
+    checkedInAt: string | null;
+  }[];
+}
+
 export interface CheckInResult {
   alreadyCheckedIn: boolean;
   attendee: Attendee;
