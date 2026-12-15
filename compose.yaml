@@ -2,7 +2,7 @@ services:
   db:
     image: postgres:18
     environment:
-      POSTGRES_DB: eventtracker
+      POSTGRES_DB: eventtracker_db
       POSTGRES_USER: eventtracker
       POSTGRES_PASSWORD: "${EVENTTRACKER_DB_PASSWORD:?Set EVENTTRACKER_DB_PASSWORD}"
     ports:
@@ -10,7 +10,7 @@ services:
     volumes:
       - postgres-data:/var/lib/postgresql
     healthcheck:
-      test: ["CMD", "pg_isready", "-U", "eventtracker", "-d", "eventtracker"]
+      test: ["CMD", "pg_isready", "-U", "eventtracker", "-d", "eventtracker_db"]
       interval: 5s
       timeout: 5s
       retries: 12

@@ -13,8 +13,13 @@
     "test": "vitest run --reporter=default --reporter=junit --outputFile.junit=reports/junit.xml"
   },
   "dependencies": {
+    "antd": "5.29.3",
+    "axios": "1.22.0",
+    "html5-qrcode": "2.3.9",
+    "qrcode.react": "4.2.0",
     "react": "18.3.1",
-    "react-dom": "18.3.1"
+    "react-dom": "18.3.1",
+    "react-router-dom": "7.18.7"
   },
   "devDependencies": {
     "@eslint/js": "10.0.1",
